@@ -107,13 +107,13 @@ img {
 ========================= */
 
 .site-header {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 30;
+    z-index: 100;
     border-bottom: 1px solid rgba(255, 255, 255, .08);
-    background: rgba(9, 9, 9, .58);
+    background: rgba(9, 9, 9, .82);
     backdrop-filter: blur(18px);
 }
 
@@ -722,8 +722,12 @@ img {
     grid-template-columns: 1fr .8fr;
     gap: 50px;
     padding: clamp(28px, 5vw, 58px);
-    border: 1px solid rgba(255, 107, 53, .24);
-    background: radial-gradient(ellipse at 0% 100%, rgba(255, 107, 53, .09), transparent 55%), #111;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: radial-gradient(ellipse at 0% 100%,
+            rgba(255, 107, 53, .09),
+            transparent 55%), #111;
 }
 
 .contact-copy h2 {
@@ -1038,5 +1042,12 @@ img {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
+    }
+}
+@media (max-width: 680px) {
+    .back-top {
+        width: 32px;
+        height: 65px;
+        font-size: .55rem;
     }
 }
