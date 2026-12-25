@@ -1,140 +1,198 @@
 const burger = document.getElementById("burger");
 const nav = document.getElementById("nav");
 
-burger.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("active");
-  burger.classList.toggle("active", isOpen);
-  burger.setAttribute("aria-expanded", String(isOpen));
-});
-
-document.querySelectorAll(".nav a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("active");
-    burger.classList.remove("active");
-    burger.setAttribute("aria-expanded", "false");
+if (burger && nav) {
+  burger.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("active");
+    burger.setAttribute("aria-expanded", String(isOpen));
   });
-});
+
+  document.querySelectorAll(".main-nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("active");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
 const translations = {
   en: {
+    homeNav: "Home",
     skillsNav: "Skills",
     projectsNav: "Projects",
     contactNav: "Contact",
+
     availability: "AVAILABLE FOR OPPORTUNITIES",
     hello: "HELLO, I'M",
+    firstName: "Oleksandr",
+    lastName: "Halepa",
+
+    portraitLocation: "POZNAŃ, PL",
+    portraitIndex: "01 / 04",
+    portraitLabel: "DEVELOPER PORTFOLIO",
+
     position: "Junior Full-Stack Developer",
     heroText:
-      "I build modern web applications with React, TypeScript and Node.js. Turning ideas into clean, functional digital experiences.",
+      "I build modern web experiences with React, TypeScript and Node.js.",
     exploreProjects: "Explore projects",
     contactMe: "Contact me",
-    scrollDown: "SCROLL TO EXPLORE",
-    skillsTitle: "Technologies",
+
+    skillsKicker: "WHAT I WORK WITH",
+    skillsTitle: "Tech stack",
+
+    projectsKicker: "SELECTED WORK",
     projectsTitle: "Featured projects",
-    projectsIntro:
-      "A selection of applications and team projects I have worked on.",
-    project1_desc: "Worked on the user feedback modal and reviews interface.",
-    project2_desc:
-      "Implemented a form with image upload and frontend functionality.",
-    project3_desc:
-      "Recipe-sharing platform. Worked on the Add Recipe form and recipe-by-ID API endpoint.",
-    project4_desc:
-      "Camper rental application with catalog, filters and camper details.",
-    liveDemo: "Live Demo",
-    apiDocs: "API Docs",
-    contactTitle: "Let's work together.",
+    projectsNote:
+      "A selection of team and course projects built during my full-stack development journey.",
+
+    project1Desc:
+      "A music-focused web app. I worked on the user feedback modal and reviews interface.",
+    project2Desc:
+      "An eco-friendly product website. I implemented a form with image upload and frontend interactions.",
+    project3Desc:
+      "A recipe-sharing platform. I built the Add Recipe form and implemented the backend endpoint for fetching a recipe by ID.",
+    project4Desc:
+      "A camper rental application with a catalog, filtering, camper details and load-more functionality.",
+
+    liveDemo: "Live demo",
+    sourceCode: "Source code",
+    apiDocs: "API docs",
+
+    contactKicker: "LET'S CONNECT",
+    contactTitle: "Have a project<br />in mind?",
     contactText:
-      "Have a project or opportunity in mind? Feel free to reach out.",
-    footerNote: "Designed & built with care.",
+      "I’m open to junior developer opportunities, collaboration and interesting projects.",
+
+    rights: "All rights reserved.",
   },
 
   ua: {
+    homeNav: "Головна",
     skillsNav: "Навички",
     projectsNav: "Проєкти",
     contactNav: "Контакти",
-    availability: "ВІДКРИТИЙ ДО НОВИХ МОЖЛИВОСТЕЙ",
+
+    availability: "ВІДКРИТИЙ ДО ПРОПОЗИЦІЙ",
     hello: "ПРИВІТ, Я",
+    firstName: "Олександр",
+    lastName: "Галепа",
+
+    portraitLocation: "ПОЗНАНЬ, ПОЛЬЩА",
+    portraitIndex: "01 / 04",
+    portraitLabel: "ПОРТФОЛІО РОЗРОБНИКА",
+
     position: "Junior Full-Stack Developer",
-    heroText:
-      "Створюю сучасні вебзастосунки з React, TypeScript і Node.js. Перетворюю ідеї на зрозумілі та функціональні цифрові рішення.",
+    heroText: "Створюю сучасні вебзастосунки з React, TypeScript та Node.js.",
     exploreProjects: "Переглянути проєкти",
-    contactMe: "Зв'язатися",
-    scrollDown: "ПРОКРУТІТЬ НИЖЧЕ",
-    skillsTitle: "Технології",
-    projectsTitle: "Обрані проєкти",
-    projectsIntro:
-      "Добірка застосунків і командних проєктів, над якими я працював.",
-    project1_desc:
-      "Працював над модальним вікном зворотного зв'язку та відгуками користувачів.",
-    project2_desc:
-      "Реалізував форму із завантаженням зображення та frontend-логікою.",
-    project3_desc:
-      "Платформа для обміну рецептами. Працював над формою додавання рецепта та API-запитом отримання рецепта за ID.",
-    project4_desc:
-      "Застосунок для оренди кемперів із каталогом, фільтрами та сторінками деталей.",
+    contactMe: "Зв’язатися зі мною",
+
+    skillsKicker: "ТЕХНОЛОГІЇ, З ЯКИМИ ПРАЦЮЮ",
+    skillsTitle: "Мій стек",
+
+    projectsKicker: "ОБРАНІ РОБОТИ",
+    projectsTitle: "Мої проєкти",
+    projectsNote:
+      "Командні та навчальні проєкти, створені під час мого навчання Full-Stack розробці.",
+
+    project1Desc:
+      "Музичний вебзастосунок. Працював над модальним вікном відгуків користувачів та інтерфейсом рецензій.",
+    project2Desc:
+      "Сайт екологічного продукту. Реалізував форму із завантаженням фото та взаємодію на frontend.",
+    project3Desc:
+      "Платформа для обміну рецептами. Створив форму додавання рецепта та backend endpoint для отримання рецепта за ID.",
+    project4Desc:
+      "Застосунок для оренди кемперів із каталогом, фільтрами, сторінками деталей та завантаженням додаткових оголошень.",
+
     liveDemo: "Демо сайту",
-    apiDocs: "Документація API",
-    contactTitle: "Працюймо разом.",
+    sourceCode: "Вихідний код",
+    apiDocs: "API документація",
+
+    contactKicker: "БУДЬМО НА ЗВ’ЯЗКУ",
+    contactTitle: "Маєте ідею<br />для проєкту?",
     contactText:
-      "Маєте проєкт або цікаву пропозицію? Буду радий поспілкуватися.",
-    footerNote: "Створено з увагою до деталей.",
+      "Відкритий до Junior Developer вакансій, співпраці та цікавих проєктів.",
+
+    rights: "Усі права захищені.",
   },
 
   pl: {
+    homeNav: "Start",
     skillsNav: "Umiejętności",
     projectsNav: "Projekty",
     contactNav: "Kontakt",
-    availability: "OTWARTY NA NOWE MOŻLIWOŚCI",
+
+    availability: "OTWARTY NA MOŻLIWOŚCI",
     hello: "CZEŚĆ, JESTEM",
+    firstName: "Oleksandr",
+    lastName: "Halepa",
+
+    portraitLocation: "POZNAŃ, PL",
+    portraitIndex: "01 / 04",
+    portraitLabel: "PORTFOLIO DEWELOPERA",
+
     position: "Junior Full-Stack Developer",
     heroText:
-      "Tworzę nowoczesne aplikacje internetowe z React, TypeScript i Node.js. Zamieniam pomysły w funkcjonalne rozwiązania cyfrowe.",
+      "Tworzę nowoczesne aplikacje internetowe z React, TypeScript i Node.js.",
     exploreProjects: "Zobacz projekty",
     contactMe: "Skontaktuj się",
-    scrollDown: "PRZEWIŃ NIŻEJ",
-    skillsTitle: "Technologie",
-    projectsTitle: "Wybrane projekty",
-    projectsIntro:
-      "Wybrane aplikacje i projekty zespołowe, nad którymi pracowałem.",
-    project1_desc:
-      "Pracowałem nad oknem opinii użytkowników i interfejsem recenzji.",
-    project2_desc:
-      "Zaimplementowałem formularz z przesyłaniem zdjęć i logiką frontendową.",
-    project3_desc:
-      "Platforma do udostępniania przepisów. Pracowałem nad formularzem dodawania przepisu i endpointem API pobierającym przepis po ID.",
-    project4_desc:
-      "Aplikacja do wynajmu kamperów z katalogiem, filtrami i stronami szczegółów.",
-    liveDemo: "Zobacz stronę",
+
+    skillsKicker: "TECHNOLOGIE, Z KTÓRYMI PRACUJĘ",
+    skillsTitle: "Mój stack",
+
+    projectsKicker: "WYBRANE REALIZACJE",
+    projectsTitle: "Moje projekty",
+    projectsNote:
+      "Wybrane projekty zespołowe i kursowe zrealizowane podczas nauki Full-Stack Developmentu.",
+
+    project1Desc:
+      "Aplikacja muzyczna. Pracowałem nad oknem opinii użytkowników i interfejsem recenzji.",
+    project2Desc:
+      "Strona produktu ekologicznego. Zaimplementowałem formularz z przesyłaniem zdjęć i interakcje frontendowe.",
+    project3Desc:
+      "Platforma do dzielenia się przepisami. Stworzyłem formularz dodawania przepisu i endpoint backendowy pobierający przepis po ID.",
+    project4Desc:
+      "Aplikacja do wynajmu kamperów z katalogiem, filtrowaniem, szczegółami pojazdów i funkcją ładowania kolejnych ofert.",
+
+    liveDemo: "Demo",
+    sourceCode: "Kod źródłowy",
     apiDocs: "Dokumentacja API",
-    contactTitle: "Pracujmy razem.",
-    contactText: "Masz projekt lub ciekawą propozycję? Skontaktuj się ze mną.",
-    footerNote: "Stworzone z dbałością o szczegóły.",
+
+    contactKicker: "POROZMAWIAJMY",
+    contactTitle: "Masz pomysł<br />na projekt?",
+    contactText:
+      "Jestem otwarty na oferty Junior Developera, współpracę i ciekawe projekty.",
+
+    rights: "Wszelkie prawa zastrzeżone.",
   },
 };
 
 const languageButtons = document.querySelectorAll(".lang-btn");
 
 function setLanguage(language) {
-  const selectedLanguage = translations[language] ? language : "en";
+  const selected = translations[language] ? language : "en";
 
-  localStorage.setItem("selectedLanguage", selectedLanguage);
+  localStorage.setItem("selectedLanguage", selected);
 
   document.querySelectorAll("[data-lang]").forEach((element) => {
     const key = element.getAttribute("data-lang");
-    const translation = translations[selectedLanguage][key];
 
-    if (translation) {
-      element.textContent = translation;
+    if (translations[selected][key] !== undefined) {
+      if (key === "contactTitle") {
+        element.innerHTML = translations[selected][key];
+      } else {
+        element.textContent = translations[selected][key];
+      }
     }
   });
 
   languageButtons.forEach((button) => {
-    button.classList.toggle(
-      "active",
-      button.dataset.language === selectedLanguage,
-    );
+    const active = button.dataset.language === selected;
+
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
   });
 
-  document.documentElement.lang = selectedLanguage;
+  document.documentElement.lang = selected;
 }
 
 languageButtons.forEach((button) => {
@@ -144,6 +202,11 @@ languageButtons.forEach((button) => {
 });
 
 const savedLanguage = localStorage.getItem("selectedLanguage") || "en";
+
 setLanguage(savedLanguage);
 
-document.getElementById("currentYear").textContent = new Date().getFullYear();
+const year = document.getElementById("year");
+
+if (year) {
+  year.textContent = new Date().getFullYear();
+}

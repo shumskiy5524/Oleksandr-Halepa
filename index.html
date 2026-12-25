@@ -2,80 +2,85 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Oleksandr Halepa | Full-Stack Developer</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
   <meta name="description"
-    content="Oleksandr Halepa — Junior Full-Stack Developer. React, TypeScript, Node.js and MongoDB.">
+    content="Oleksandr Halepa — Junior Full-Stack Developer portfolio. React, TypeScript, Node.js and MongoDB." />
+  <title>Oleksandr Halepa | Full-Stack Developer</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <header class="header">
-    <div class="container nav-container">
-      <a href="#" class="logo">OH<span>.</span></a>
+  <div class="page-noise" aria-hidden="true"></div>
 
-      <nav class="nav" id="nav">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Oleksandr Halepa — home">OH<span>.</span></a>
+
+      <nav class="main-nav" id="nav" aria-label="Main navigation">
+        <a href="#home" data-lang="homeNav">Home</a>
         <a href="#skills" data-lang="skillsNav">Skills</a>
         <a href="#projects" data-lang="projectsNav">Projects</a>
         <a href="#contact" data-lang="contactNav">Contact</a>
       </nav>
 
-      <div class="right-menu">
-        <div class="language-switcher">
-          <button class="lang-btn active" data-language="en">EN</button>
-          <button class="lang-btn" data-language="ua">UA</button>
-          <button class="lang-btn" data-language="pl">PL</button>
+      <div class="header-actions">
+        <div class="language-switcher" aria-label="Choose language">
+          <button class="lang-btn active" type="button" data-language="en">EN</button>
+          <button class="lang-btn" type="button" data-language="ua">UA</button>
+          <button class="lang-btn" type="button" data-language="pl">PL</button>
         </div>
 
-        <button class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button class="menu-toggle" id="burger" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="nav">
+          <span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-background"></div>
+    <section class="hero" id="home">
+      <div class="hero-backdrop" aria-hidden="true"></div>
 
-      <div class="container hero-content">
-        <div class="hero-text">
-          <div class="hero-eyebrow">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">
             <span class="status-dot"></span>
             <span data-lang="availability">AVAILABLE FOR OPPORTUNITIES</span>
-          </div>
-
-          <p class="hero-intro" data-lang="hello">HELLO, I'M</p>
-
-          <h1>Oleksandr<br><span>Halepa.</span></h1>
-
-          <h2 data-lang="position">Junior Full-Stack Developer</h2>
-
-          <p class="hero-description" data-lang="heroText">
-            I build modern web applications with React, TypeScript and Node.js.
-            Turning ideas into clean, functional digital experiences.
           </p>
 
-          <div class="hero-buttons">
-            <a href="#projects" class="btn-primary">
+          <p class="intro-line" data-lang="hello">HELLO, I'M</p>
+
+          <h1>
+            <span class="hero-first-name" data-lang="firstName">Oleksandr</span><br />
+            <span class="hero-last-name" data-lang="lastName">Halepa</span>
+          </h1>
+
+          <p class="hero-role" data-lang="position">Junior Full-Stack Developer</p>
+
+          <p class="hero-description" data-lang="heroText">
+            I build modern web experiences with React, TypeScript and Node.js.
+          </p>
+
+          <div class="hero-cta">
+            <a class="button button-primary" href="#projects">
               <span data-lang="exploreProjects">Explore projects</span>
               <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <a href="#contact" class="btn-secondary" data-lang="contactMe">Contact me</a>
+
+            <a class="button button-ghost" href="#contact" data-lang="contactMe">Contact me</a>
           </div>
 
-          <div class="hero-socials">
+          <div class="hero-socials" aria-label="Social links">
             <a href="https://github.com/shumskiy5524" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <i class="fa-brands fa-github"></i>
             </a>
@@ -96,172 +101,220 @@
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-image-frame">
-            <img src="./hero-portrait.png" alt="Oleksandr Halepa">
+        <div class="hero-visual" aria-label="Portrait of Oleksandr Halepa">
+          <div class="portrait-glow"></div>
+
+          <div class="portrait-frame">
+            <img src="./hero-portrait.png" alt="Oleksandr Halepa" />
           </div>
-          <div class="hero-image-glow"></div>
-          <div class="hero-vertical-label">DEVELOPMENT · CREATIVITY · CODE</div>
-          <div class="hero-index"></div>
+
+          <div class="portrait-caption">
+            <span data-lang="portraitLocation">POZNAŃ, PL</span>
+            <span data-lang="portraitIndex">01 / 04</span>
+          </div>
+
+          <div class="hero-vertical-label" data-lang="portraitLabel">
+            DEVELOPER PORTFOLIO
+          </div>
         </div>
       </div>
-
-      <a href="#skills" class="scroll-indicator">
-        <span data-lang="scrollDown">SCROLL TO EXPLORE</span>
-        <i class="fa-solid fa-arrow-down"></i>
-      </a>
     </section>
 
-    <section class="skills section" id="skills">
+    <section class="skills-section section" id="skills">
       <div class="container">
         <div class="section-heading">
-          <p class="section-kicker">WHAT I WORK WITH</p>
-          <h2 data-lang="skillsTitle">Technologies<span>.</span></h2>
+          <p class="section-kicker" data-lang="skillsKicker">WHAT I WORK WITH</p>
+          <h2 data-lang="skillsTitle">Tech stack<span>.</span></h2>
         </div>
 
         <div class="skills-grid">
-          <div class="skill-card"><span></span>React</div>
-          <div class="skill-card"><span></span>JavaScript</div>
-          <div class="skill-card"><span></span>TypeScript</div>
-          <div class="skill-card"><span></span>HTML5</div>
-          <div class="skill-card"><span></span>CSS3</div>
-          <div class="skill-card"><span></span>Node.js</div>
-          <div class="skill-card"><span></span>Express</div>
-          <div class="skill-card"><span></span>REST API</div>
-          <div class="skill-card"><span></span>MongoDB</div>
-          <div class="skill-card"><span></span>Mongoose</div>
-          <div class="skill-card"><span></span>Git</div>
-          <div class="skill-card"><span></span>GitHub</div>
+          <div class="skill-card"><span class="skill-icon"><i class="fa-brands fa-react"></i></span><span>React</span>
+          </div>
+          <div class="skill-card"><span class="skill-icon"><i class="fa-brands fa-js"></i></span><span>JavaScript</span>
+          </div>
+          <div class="skill-card"><span class="skill-icon"><i
+                class="fa-solid fa-code"></i></span><span>TypeScript</span></div>
+          <div class="skill-card"><span class="skill-icon"><i
+                class="fa-brands fa-node-js"></i></span><span>Node.js</span></div>
+          <div class="skill-card"><span class="skill-icon"><i class="fa-solid fa-server"></i></span><span>Express</span>
+          </div>
+          <div class="skill-card"><span class="skill-icon"><i
+                class="fa-solid fa-database"></i></span><span>MongoDB</span></div>
+          <div class="skill-card"><span class="skill-icon"><i class="fa-brands fa-html5"></i></span><span>HTML5 /
+              CSS3</span></div>
+          <div class="skill-card"><span class="skill-icon"><i class="fa-brands fa-git-alt"></i></span><span>Git /
+              GitHub</span></div>
         </div>
       </div>
     </section>
 
-    <section class="projects section" id="projects">
+    <section class="projects-section section" id="projects">
       <div class="container">
-        <div class="section-heading">
-          <p class="section-kicker">SELECTED WORK</p>
-          <h2 data-lang="projectsTitle">Featured projects<span>.</span></h2>
-          <p class="section-description" data-lang="projectsIntro">
-            A selection of applications and team projects I have worked on.
+        <div class="section-heading projects-heading">
+          <div>
+            <p class="section-kicker" data-lang="projectsKicker">SELECTED WORK</p>
+            <h2 data-lang="projectsTitle">Featured projects<span>.</span></h2>
+          </div>
+
+          <p class="section-note" data-lang="projectsNote">
+            A selection of team and course projects built during my full-stack development journey.
           </p>
         </div>
 
         <div class="projects-grid">
-          <article class="project-card">
-            <div class="project-visual favorite-visual">
-              <span class="project-number"></span>
-              <span class="project-visual-title">FAVORITE<br>ARTIST</span>
-              <i class="fa-solid fa-music"></i>
+          <article class="project-card project-card-wide">
+            <div class="project-art art-favorite">
+              <div class="art-window">
+                <span class="window-dots">● ● ●</span>
+                <strong>FAVORITE<br />ARTIST</strong>
+                <small>DISCOVER · REVIEW · SHARE</small>
+              </div>
+              <span class="art-index">01</span>
             </div>
+
             <div class="project-info">
-              <p class="project-type">TEAM PROJECT</p>
+              <div class="project-meta"><span>TEAM PROJECT</span><span>REACT</span></div>
               <h3>Favorite Artist</h3>
-              <p data-lang="project1_desc">Worked on the user feedback modal and reviews interface.</p>
-              <div class="project-tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
-              <a href="https://vladyslav-mohyla.github.io/Favorite-Artist/" target="_blank" rel="noopener noreferrer"
-                class="project-link">
-                <span data-lang="liveDemo">Live Demo</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
+              <p data-lang="project1Desc">
+                A music-focused web app. I worked on the user feedback modal and reviews interface.
+              </p>
+              <div class="project-links">
+                <a class="text-link" href="https://vladyslav-mohyla.github.io/Favorite-Artist/" target="_blank"
+                  rel="noopener noreferrer">
+                  <span data-lang="liveDemo">Live demo</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+                <a class="text-link" href="https://github.com/shumskiy5524/Favorite-Artist" target="_blank"
+                  rel="noopener noreferrer">
+                  <span data-lang="sourceCode">Source code</span><i class="fa-brands fa-github"></i>
+                </a>
+              </div>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="project-visual ecotote-visual">
-              <span class="project-number"></span>
-              <span class="project-visual-title">ECO<br>TOTE</span>
-              <i class="fa-solid fa-leaf"></i>
+            <div class="project-art art-ecotote">
+              <div class="tote-shape"><span>ECO<br />TOTE</span></div>
+              <span class="art-index">02</span>
             </div>
+
             <div class="project-info">
-              <p class="project-type">TEAM PROJECT</p>
+              <div class="project-meta"><span>TEAM PROJECT</span><span>HTML · CSS · JS</span></div>
               <h3>EcoTote</h3>
-              <p data-lang="project2_desc">Implemented a form with image upload and frontend functionality.</p>
-              <div class="project-tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
-              <a href="https://vfrost1310.github.io/project-ctf-group/" target="_blank" rel="noopener noreferrer"
-                class="project-link">
-                <span data-lang="liveDemo">Live Demo</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
+              <p data-lang="project2Desc">
+                An eco-friendly product website. I implemented a form with image upload and frontend interactions.
+              </p>
+              <div class="project-links">
+                <a class="text-link" href="https://vfrost1310.github.io/project-ctf-group/" target="_blank"
+                  rel="noopener noreferrer">
+                  <span data-lang="liveDemo">Live demo</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="project-visual tasteorama-visual">
-              <span class="project-number"></span>
-              <span class="project-visual-title">TASTE<br>ORAMA</span>
-              <i class="fa-solid fa-utensils"></i>
+            <div class="project-art art-tasteorama">
+              <div class="recipe-paper">
+                <span>THE DAILY RECIPE</span>
+                <strong>Taste<br />orama</strong>
+                <i>GOOD FOOD. GOOD MOOD.</i>
+              </div>
+              <span class="art-index">03</span>
             </div>
+
             <div class="project-info">
-              <p class="project-type">FULL-STACK TEAM PROJECT</p>
+              <div class="project-meta"><span>FULL-STACK TEAM PROJECT</span><span>REACT · NODE.JS</span></div>
               <h3>Tasteorama</h3>
-              <p data-lang="project3_desc">Recipe-sharing platform. Worked on the Add Recipe form and recipe-by-ID API
-                endpoint.</p>
-              <div class="project-tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
-              <a href="https://final-project-fullstack-force-front-eight.vercel.app/" target="_blank"
-                rel="noopener noreferrer" class="project-link">
-                <span data-lang="liveDemo">Live Demo</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-              <a href="https://final-project-fullstack-force-back-r48i.onrender.com/api-docs/" target="_blank"
-                rel="noopener noreferrer" class="project-link secondary-project-link">
-                <span data-lang="apiDocs">API Docs</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
+              <p data-lang="project3Desc">
+                A recipe-sharing platform. I built the Add Recipe form and implemented the backend endpoint for fetching
+                a recipe by ID.
+              </p>
+              <div class="project-links">
+                <a class="text-link" href="https://final-project-fullstack-force-front-eight.vercel.app/"
+                  target="_blank" rel="noopener noreferrer">
+                  <span data-lang="liveDemo">Live demo</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+                <a class="text-link" href="https://final-project-fullstack-force-back-r48i.onrender.com/api-docs/"
+                  target="_blank" rel="noopener noreferrer">
+                  <span data-lang="apiDocs">API docs</span><i class="fa-solid fa-book"></i>
+                </a>
+                <a class="text-link" href="https://github.com/shumskiy5524/tasteorama-frontend" target="_blank"
+                  rel="noopener noreferrer">
+                  <span data-lang="sourceCode">Source code</span><i class="fa-brands fa-github"></i>
+                </a>
+              </div>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="project-visual traveltrucks-visual">
-              <span class="project-number"></span>
-              <span class="project-visual-title">TRAVEL<br>TRUCKS</span>
-              <i class="fa-solid fa-camper"></i>
+            <div class="project-art art-travel">
+              <div class="travel-screen">
+                <span>TRAVEL<br /><b>TRUCKS</b></span>
+                <i class="fa-solid fa-truck-moving"></i>
+                <small>FIND YOUR NEXT ADVENTURE</small>
+              </div>
+              <span class="art-index">04</span>
             </div>
+
             <div class="project-info">
-              <p class="project-type">WEB APPLICATION</p>
+              <div class="project-meta"><span>FRONTEND PROJECT</span><span>NEXT.JS · TYPESCRIPT</span></div>
               <h3>TravelTrucks</h3>
-              <p data-lang="project4_desc">Camper rental application with catalog, filters and camper details.</p>
-              <div class="project-tags"><span>Next.js</span><span>React</span><span>TypeScript</span></div>
-              <a href="https://travel-trucks-psi-lac.vercel.app/catalog" target="_blank" rel="noopener noreferrer"
-                class="project-link">
-                <span data-lang="liveDemo">Live Demo</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
+              <p data-lang="project4Desc">
+                A camper rental application with a catalog, filtering, camper details and load-more functionality.
+              </p>
+              <div class="project-links">
+                <a class="text-link" href="https://travel-trucks-psi-lac.vercel.app/catalog" target="_blank"
+                  rel="noopener noreferrer">
+                  <span data-lang="liveDemo">Live demo</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <footer class="footer" id="contact">
+    <section class="contact-section section" id="contact">
       <div class="container">
-        <div class="footer-top">
-          <p class="section-kicker">GET IN TOUCH</p>
-          <h2 data-lang="contactTitle">Let's work<br><span>together.</span></h2>
-          <p data-lang="contactText">Have a project or opportunity in mind? Feel free to reach out.</p>
-        </div>
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <p class="section-kicker" data-lang="contactKicker">LET'S CONNECT</p>
+            <h2 data-lang="contactTitle">Have a project<br />in mind<span>?</span></h2>
+            <p data-lang="contactText">
+              I’m open to junior developer opportunities, collaboration and interesting projects.
+            </p>
+          </div>
 
-        <div class="contact-bar">
-          <a href="tel:+48452666047" class="contact-item">
-            <i class="fa-solid fa-phone"></i><span>+48 452 666 047</span>
-          </a>
-          <a href="mailto:shumskiparents@gmail.com" class="contact-item">
-            <i class="fa-solid fa-envelope"></i><span>shumskiparents@gmail.com</span>
-          </a>
-          <div class="contact-socials">
-            <a href="https://t.me/sanyashumskiy" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i
-                class="fa-brands fa-telegram"></i></a>
-            <a href="https://msng.link/o/?+48452666047=wa" target="_blank" rel="noopener noreferrer"
-              aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-            <a href="https://msng.link/o/?+48452666047=vi" target="_blank" rel="noopener noreferrer"
-              aria-label="Viber"><i class="fa-brands fa-viber"></i></a>
-            <a href="https://github.com/shumskiy5524" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
-                class="fa-brands fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/oleksandr-halepa/" target="_blank" rel="noopener noreferrer"
-              aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <div class="contact-details">
+            <a class="contact-line" href="mailto:shumskiparents@gmail.com">
+              <i class="fa-regular fa-envelope"></i><span>shumskiparents@gmail.com</span>
+            </a>
+            <a class="contact-line" href="tel:+48452666047">
+              <i class="fa-solid fa-phone"></i><span>+48 452 666 047</span>
+            </a>
+
+            <div class="contact-socials">
+              <a href="https://github.com/shumskiy5524" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
+                  class="fa-brands fa-github"></i></a>
+              <a href="https://www.linkedin.com/in/oleksandr-halepa/" target="_blank" rel="noopener noreferrer"
+                aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://t.me/sanyashumskiy" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i
+                  class="fa-brands fa-telegram"></i></a>
+              <a href="https://msng.link/o/?+48452666047=wa" target="_blank" rel="noopener noreferrer"
+                aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+              <a href="https://msng.link/o/?+48452666047=vi" target="_blank" rel="noopener noreferrer"
+                aria-label="Viber"><i class="fa-brands fa-viber"></i></a>
+            </div>
           </div>
         </div>
 
-        <div class="footer-bottom">
-          <span>© <span id="currentYear"></span> Oleksandr Halepa</span>
-          <span data-lang="footerNote">Designed & built with care.</span>
-        </div>
+        <footer class="site-footer">
+          <a class="brand" href="#home">OH<span>.</span></a>
+          <p>© <span id="year"></span> Oleksandr Halepa. <span data-lang="rights">All rights reserved.</span></p>
+          <a href="#home" class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+        </footer>
       </div>
-    </footer>
+    </section>
   </main>
 
   <script src="script.js"></script>
