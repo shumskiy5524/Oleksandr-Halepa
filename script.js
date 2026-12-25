@@ -2,12 +2,16 @@ const burger = document.getElementById("burger");
 const nav = document.getElementById("nav");
 
 burger.addEventListener("click", () => {
-  nav.classList.toggle("active");
+  const isOpen = nav.classList.toggle("active");
+  burger.classList.toggle("active", isOpen);
+  burger.setAttribute("aria-expanded", String(isOpen));
 });
 
 document.querySelectorAll(".nav a").forEach((link) => {
   link.addEventListener("click", () => {
     nav.classList.remove("active");
+    burger.classList.remove("active");
+    burger.setAttribute("aria-expanded", "false");
   });
 });
 
@@ -16,158 +20,130 @@ const translations = {
     skillsNav: "Skills",
     projectsNav: "Projects",
     contactNav: "Contact",
-
-    position: "Full-Stack Developer",
-
-    heroText: "Looking for a developer for your project? Let's Work Together.",
-
-    aboutTitle: "About Me",
-
-    aboutText:
-      "I am a Full-Stack Developer building modern web applications using React, JavaScript, TypeScript, Node.js, Express, and MongoDB. " +
-      "I focus on creating fast, scalable, and user-friendly interfaces with clean code and solid architecture. " +
-      "I enjoy turning complex problems into simple, functional, and reliable solutions that work in real production environments.",
-    skillsTitle: "Skills",
-
-    projectsTitle: "Projects",
-
-    futureProject: "New project is coming",
-    project1_desc: "Team project — worked on forms and UI.",
-    project2_desc: "Team project — implemented forms and frontend logic.",
-    project3_desc: "Team project — recipe sharing platform.",
-    viewProjectBtn: "View Website",
-
-    helpTitle: "How I Can Help",
-
-    help1: "Landing Pages",
-    help2: "React Development",
-    help3: "Responsive Websites",
-    help4: "REST API Integration",
-    help5: "Fullstack Apps",
-    help6: "UI Improvements",
-
-    ctaTitle: "Looking for a developer for your project?",
-    ctaBtn: "Let's Work Together",
-
-    contactTitle: "Contact",
+    availability: "AVAILABLE FOR OPPORTUNITIES",
+    hello: "HELLO, I'M",
+    position: "Junior Full-Stack Developer",
+    heroText:
+      "I build modern web applications with React, TypeScript and Node.js. Turning ideas into clean, functional digital experiences.",
+    exploreProjects: "Explore projects",
+    contactMe: "Contact me",
+    scrollDown: "SCROLL TO EXPLORE",
+    skillsTitle: "Technologies",
+    projectsTitle: "Featured projects",
+    projectsIntro:
+      "A selection of applications and team projects I have worked on.",
+    project1_desc: "Worked on the user feedback modal and reviews interface.",
+    project2_desc:
+      "Implemented a form with image upload and frontend functionality.",
+    project3_desc:
+      "Recipe-sharing platform. Worked on the Add Recipe form and recipe-by-ID API endpoint.",
+    project4_desc:
+      "Camper rental application with catalog, filters and camper details.",
+    liveDemo: "Live Demo",
+    apiDocs: "API Docs",
+    contactTitle: "Let's work together.",
+    contactText:
+      "Have a project or opportunity in mind? Feel free to reach out.",
+    footerNote: "Designed & built with care.",
   },
 
   ua: {
     skillsNav: "Навички",
     projectsNav: "Проєкти",
     contactNav: "Контакти",
-
-    position: "Full-Stack Developer",
-
-    heroText: "Шукаєте розробника для свого проєкту? Давайте працювати разом.",
-
-    aboutTitle: "Про мене",
-
-    aboutText:
-      "Я Full-Stack Developer, який створює сучасні вебзастосунки з використанням React, JavaScript, TypeScript, Node.js, Express і MongoDB. " +
-      "Працюю над створенням швидких, масштабованих та зручних інтерфейсів із чистим кодом та продуманою архітектурою. " +
-      "Мені подобається перетворювати складні задачі на прості, функціональні та надійні рішення, які працюють у реальних проєктах.",
-
-    skillsTitle: "Навички",
-
-    projectsTitle: "Проєкти",
-
-    futureProject: "Новий проєкт скоро з'явиться",
-    project1_desc: "Командний проєкт — робота з формами та UI.",
-    project2_desc: "Командний проєкт — реалізація форм та логіки фронтенду.",
-    project3_desc: "Командний проєкт — платформа для обміну рецептами",
-    viewProjectBtn: "Переглянути сайт",
-
-    helpTitle: "Чим я можу допомогти",
-
-    help1: "Лендінг сторінки",
-    help2: "React розробка",
-    help3: "Адаптивні сайти",
-    help4: "Інтеграція REST API",
-    help5: "Fullstack застосунки",
-    help6: "Покращення UI",
-
-    ctaTitle: "Потрібен розробник для вашого проєкту?",
-    ctaBtn: "Працюймо разом",
-
-    contactTitle: "Контакти",
+    availability: "ВІДКРИТИЙ ДО НОВИХ МОЖЛИВОСТЕЙ",
+    hello: "ПРИВІТ, Я",
+    position: "Junior Full-Stack Developer",
+    heroText:
+      "Створюю сучасні вебзастосунки з React, TypeScript і Node.js. Перетворюю ідеї на зрозумілі та функціональні цифрові рішення.",
+    exploreProjects: "Переглянути проєкти",
+    contactMe: "Зв'язатися",
+    scrollDown: "ПРОКРУТІТЬ НИЖЧЕ",
+    skillsTitle: "Технології",
+    projectsTitle: "Обрані проєкти",
+    projectsIntro:
+      "Добірка застосунків і командних проєктів, над якими я працював.",
+    project1_desc:
+      "Працював над модальним вікном зворотного зв'язку та відгуками користувачів.",
+    project2_desc:
+      "Реалізував форму із завантаженням зображення та frontend-логікою.",
+    project3_desc:
+      "Платформа для обміну рецептами. Працював над формою додавання рецепта та API-запитом отримання рецепта за ID.",
+    project4_desc:
+      "Застосунок для оренди кемперів із каталогом, фільтрами та сторінками деталей.",
+    liveDemo: "Демо сайту",
+    apiDocs: "Документація API",
+    contactTitle: "Працюймо разом.",
+    contactText:
+      "Маєте проєкт або цікаву пропозицію? Буду радий поспілкуватися.",
+    footerNote: "Створено з увагою до деталей.",
   },
 
   pl: {
     skillsNav: "Umiejętności",
     projectsNav: "Projekty",
     contactNav: "Kontakt",
-
-    position: "Full-Stack Developer",
-
-    heroText: "Szukasz developera do swojego projektu? Pracujmy razem.",
-
-    aboutTitle: "O mnie",
-
-    aboutText:
-      "Jestem Full-Stack Developerem tworzącym nowoczesne aplikacje webowe z użyciem React, JavaScript, TypeScript, Node.js, Express i MongoDB. " +
-      "Skupiam się na budowaniu szybkich, skalowalnych i przyjaznych dla użytkownika interfejsów z czystym kodem i dobrą architekturą. " +
-      "Lubię zamieniać złożone problemy w proste, funkcjonalne i stabilne rozwiązania działające w realnych projektach.",
-    skillsTitle: "Umiejętności",
-
-    projectsTitle: "Projekty",
-
-    futureProject: "Nowy projekt już wkrótce",
-    project1_desc: "Projekt zespołowy — praca z formularzami i UI.",
+    availability: "OTWARTY NA NOWE MOŻLIWOŚCI",
+    hello: "CZEŚĆ, JESTEM",
+    position: "Junior Full-Stack Developer",
+    heroText:
+      "Tworzę nowoczesne aplikacje internetowe z React, TypeScript i Node.js. Zamieniam pomysły w funkcjonalne rozwiązania cyfrowe.",
+    exploreProjects: "Zobacz projekty",
+    contactMe: "Skontaktuj się",
+    scrollDown: "PRZEWIŃ NIŻEJ",
+    skillsTitle: "Technologie",
+    projectsTitle: "Wybrane projekty",
+    projectsIntro:
+      "Wybrane aplikacje i projekty zespołowe, nad którymi pracowałem.",
+    project1_desc:
+      "Pracowałem nad oknem opinii użytkowników i interfejsem recenzji.",
     project2_desc:
-      "Projekt zespołowy — implementacja formularzy i logiki frontend.",
-    project2_desc:
-      "Projekt zespołowy — implementacja formularzy i logiki frontend.",
-    project3_desc: "Projekt zespołowy — platforma do udostępniania przepisów",
-
-    viewProjectBtn: "Zobacz stronę",
-    helpTitle: "Jak mogę pomóc",
-
-    help1: "Landing Pages",
-    help2: "React Development",
-    help3: "Responsywne strony",
-    help4: "Integracja REST API",
-    help5: "Aplikacje Fullstack",
-    help6: "Ulepszenia UI",
-
-    ctaTitle: "Szukasz developera do swojego projektu?",
-    ctaBtn: "Pracujmy razem",
-
-    contactTitle: "Kontakt",
+      "Zaimplementowałem formularz z przesyłaniem zdjęć i logiką frontendową.",
+    project3_desc:
+      "Platforma do udostępniania przepisów. Pracowałem nad formularzem dodawania przepisu i endpointem API pobierającym przepis po ID.",
+    project4_desc:
+      "Aplikacja do wynajmu kamperów z katalogiem, filtrami i stronami szczegółów.",
+    liveDemo: "Zobacz stronę",
+    apiDocs: "Dokumentacja API",
+    contactTitle: "Pracujmy razem.",
+    contactText: "Masz projekt lub ciekawą propozycję? Skontaktuj się ze mną.",
+    footerNote: "Stworzone z dbałością o szczegóły.",
   },
 };
 
 const languageButtons = document.querySelectorAll(".lang-btn");
 
 function setLanguage(language) {
-  localStorage.setItem("selectedLanguage", language);
+  const selectedLanguage = translations[language] ? language : "en";
+
+  localStorage.setItem("selectedLanguage", selectedLanguage);
 
   document.querySelectorAll("[data-lang]").forEach((element) => {
     const key = element.getAttribute("data-lang");
+    const translation = translations[selectedLanguage][key];
 
-    if (translations[language][key]) {
-      element.textContent = translations[language][key];
+    if (translation) {
+      element.textContent = translation;
     }
   });
 
-  languageButtons.forEach((btn) => {
-    btn.classList.remove("active");
+  languageButtons.forEach((button) => {
+    button.classList.toggle(
+      "active",
+      button.dataset.language === selectedLanguage,
+    );
   });
 
-  document
-    .querySelector(`[data-language="${language}"]`)
-    .classList.add("active");
-
-  document.documentElement.lang = language;
+  document.documentElement.lang = selectedLanguage;
 }
 
 languageButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const language = button.dataset.language;
-    setLanguage(language);
+    setLanguage(button.dataset.language);
   });
 });
 
 const savedLanguage = localStorage.getItem("selectedLanguage") || "en";
-
 setLanguage(savedLanguage);
+
+document.getElementById("currentYear").textContent = new Date().getFullYear();
